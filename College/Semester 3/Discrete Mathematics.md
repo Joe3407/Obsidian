@@ -194,7 +194,7 @@
 				- Sets are distinct, meaning $\{1,2,3\}\cong \{1,1,2,3,3,3,3,3\}$ 
 				- Every set $S$ has these two properties   $\phi \subseteq S$,    $S\subseteq S$ 
 			- **Cardinality ($|S|$):**  
-				- Overview: It's the number of distinct elements inside a set. The cardinality of $\phi$ is zero 
+				- **Overview:** It's the number of distinct elements inside a set. The cardinality of $\phi$ is zero 
 	- **Power Set:**
 		- It's all the possible subsets that can be obtained including the set itself and the empty set ($\phi$)
 		- $n$ is the cardinality of $S$, then the power set has $2^n$ sets 
@@ -302,5 +302,41 @@
 			- **$\sum_{n=1}^\infty a_n \to \int_1^\infty a_n$:**
 				- Number $\to$ Convergent
 				- $\pm \infty\to$ Divergent 
+
+---
+## 📘Lec 8
+
+- **Divides ($\mid$):**
+	- **Overview:**
+		- $a\mid b$, where $a \neq 0$, means $a$ divides $b$, which means that $b$ divided $a$ doesn't have a remainder, which is equivelant to $b=ma$ 
+	- **Properties:**
+		- $a\mid b$ & $a\mid c$                  then  $a\mid (b+c)$ 
+		- $a\mid b$                               then $a\mid (bm)$ 
+		- $a\mid b$ & $b\mid c$                   then $a\mid c$ 
+	- **Rules:**
+		- $a=dq+r$ 
+		- $q=a\ div \ d$ 
+		- $r=mod\ d$ 
+		- **Note:**
+			- When calculating the $q$ and the number is negative, we take the floor which is the smaller value 
+	- **Congruence Modulo:**
+		- $a≡b (mod\ m)\to a\ mod\ m = b\ mod\ m$ OR $m\mid (a-b)$ 
+		- $a≡b (mod\ m)$ & $c≡d (mod\ m)\to (a+c)≡(b+d)(mod\ m)\ OR\  ac≡bd(mod\ m)$   
+		- $(a+b) mod\ m\to (a\ mod\ m +b\ mod\ m)mod\ m$, same for multiplication 
+		- $a+_mb\to (a+b) mod\ m$ 
+- **Primes:**
+	- **Overview:**
+		- Composite is any number greater than 1 that is not prime 
+		- Every number greater than 1, can be represented by the factorization of prime numbers 
+		- Any composite number has a prime divisor less than or equal to $\sqrt{n}$ 
+	- **Greatest Common Divisor (GCD):**
+		- It's the greatest number $d$ which divides both numbers, $d\mid a$ & $d\mid b$ 
+		- After getting the prime factors of both numbers we take the min of the two 
+		- **Relatively Prime Integers:** They are numbers which there gcd is equal to 1 
+	- **Least Common Multiplier (LCM):**
+		- After getting the prime factors of both numbers we take the max of the two 
+	- **Note:**
+		- $ab=gcd(a,b)*lcm(a,b)$ 
+		- $ac≡bc(mod\ m)$ & $gcd(c,m)=1$                    then $a≡b(mod\ m)$ 
 
 ---

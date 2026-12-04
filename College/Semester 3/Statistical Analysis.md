@@ -305,4 +305,71 @@
          - $\sigma=\sqrt{npq}$ 
 
 ---
+## 📘Lec 7
 
+- **Probability Density Function (PDF):**
+	- $f(x)\ge 0$, for any x 
+	- Total area under $f(x)$ is 1 
+- **Cumulative Distribution Function:**
+	- $F(x)=P(X\le x)$ 
+	- $P(a<X<b)=P(X<b)-P(X<a)$ 
+- **Normal Distribution:**
+	- **Overview:**
+		- For Continuous Random Variables, has a bell shaped curve 
+		- **Depends on two Parameters:**
+			- Mean or Center ($\mu$)
+			- Standard Deviation ($\sigma$) 
+		- $N(x;\mu ,\sigma)=\frac{1}{\sigma \sqrt{2\pi}}e^{-\frac{1}{2} (\frac{x-\mu}{\sigma})^2}$ 
+	- **Area Under the Curve:**
+		- $p(x_1<X<x_2)=\int_{x_1}^{x_2}\frac{1}{\sigma \sqrt{2\pi}}e^{-\frac{1}{2} (\frac{x-\mu}{\sigma})^2}dx$ 
+		- But since the integration will be complicated so we will assume that the RV Z is equal RV X but the $\mu=0, \sigma=1$, and even then it's still complicated so a Z-Table will be given to get the values of integration 
+	- **Z-Table:** 
+		- $p(Z<a)=directly \ form \ table$
+		- $p(a<Z<b)=p(Z<b)-p(Z<a)$ 
+		- $p(Z>a)=1-p(Z<a)$ 
+		- $p(Z<-a)=p(Z>a)=1-p(Z<a)$ 
+	- **General Formula:**
+		- If we have different values of $\mu, \sigma$ then it will be impossible to get the probability as we will then have infinite number of Tables and graphs, so we have a general rule 
+		- $p(X<a)=p(Z<\frac{a-\mu}{\sigma})$, where($z=\frac{x-\mu}{\sigma}$)
+		- Note: when getting the z value from the table and we find multiple approximations we take the closer one, and if there are multiple with the exact approximation we take the average 
+	- **Finding Data Values Given Specific Probabilities:**
+		- Draw the figure and shading area 
+		- Find z, using Z-Table
+		- Find X, using the formula $X=z\sigma +\mu$ 
+
+---
+## 📘Lec 8
+
+- **Sampling Distributions:**
+	- Choosing several random samples and getting there mean ($\bar{x_1}, \bar{x_2}, \dots$)
+	- $\bar{x}=\frac{\sum x}{n}$ 
+- **Distribution of Sample Means:**
+	- **Overview:** Getting the distribution of all the selected means 
+	- **Sampling error:** Difference between sample measure and population measure 
+	- **Rules:**
+		- $\mu_{\bar{x}}=\mu$ 
+		- $\sigma_{\bar{x}}=\frac{\sigma}{\sqrt{n}}$,         the standard deviation of the mean sample is smaller than the standard deviation of the population 
+	- **Note:**
+		- Variable means Population
+		- Standard error of mean is $\sigma_{\bar{x}}$ 
+- **Central Limit Theorem (CLT):**
+	- **Conditions:**
+		- Population is normally distributed, then all the sample means will be normally distributed for any sample size ($n$)
+		- Population is no normally distributed, then the sample size must be at least 30, as the theorem states that as sample size increase the distribution tends to normal distribution 
+	- **Steps:**
+		- Find $z$ 
+		- Draw the figure and shading the area
+		- find the area using Z-Table
+	- **Rules:**
+		- $z=\frac{\bar{x}-\mu_{\bar{x}}}{\sigma_{\bar{x}}}=\frac{\bar{x}-\mu}{\frac{\sigma}{\sqrt{n}}}$ 
+
+---
+## 📘Lec 9
+
+- **Sampling Distribution of the Difference between Two Means:**
+	- **Overview:** 
+		- Given 2 populations we take a sample from each, and try and get the probability of the difference of both sample means 
+	- **Rules:**
+		- $\mu_{\bar{x_1}-\bar{x_2}}=\mu_1-\mu_2$ 
+		- $\sigma_{\bar{x_1}-\bar{x_2}}=\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$ 
+		- $z_{\bar{x_1}-\bar{x_2}}=\frac{(\bar{x_1}-\bar{x_2})-\mu_{\bar{x_1}-\bar{x_2}}}{\sigma_{\bar{x_1}-\bar{x_2}}}=\frac{(\bar{x_1}-\bar{x_2})-(\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}$ 

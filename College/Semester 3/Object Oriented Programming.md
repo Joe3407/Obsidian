@@ -78,7 +78,7 @@
 - **Access Modifiers:** 
 	- `private`: Accessible within the same class only
 	- `public`: Accessible from anywhere
-	- None (package-private): Accessible within the same package, it's used when we don't use any modifier 
+	- **None (package-private):** Accessible within the same package, it's used when we don't use any modifier 
 	- `protected`: Accessible within the same package and subclasses
 	- `static`: Belongs to the class, not to a specific object
 	- `final` (Attribute): Can be assigned only once, gives compilation error when trying to change the value 
