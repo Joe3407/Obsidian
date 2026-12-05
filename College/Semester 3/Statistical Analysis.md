@@ -373,3 +373,5 @@
 		- $\mu_{\bar{x_1}-\bar{x_2}}=\mu_1-\mu_2$ 
 		- $\sigma_{\bar{x_1}-\bar{x_2}}=\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$ 
 		- $z_{\bar{x_1}-\bar{x_2}}=\frac{(\bar{x_1}-\bar{x_2})-\mu_{\bar{x_1}-\bar{x_2}}}{\sigma_{\bar{x_1}-\bar{x_2}}}=\frac{(\bar{x_1}-\bar{x_2})-(\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}$ 
+	- **Note:**
+		- It must say that the distribution is normal, OR both $n_1$ & $n_2$ are above 30
