@@ -192,3 +192,6 @@
 	- **4 Bit Adder-Subtractor:** We can use Xor as when the carry is 1 at first then we want the second number to be negation and if carry is 0, then this is addition which gives the same number without negation as any number Xor 0 gives the same number 
 
 ---
+## 📘Lec 7
+
+- 

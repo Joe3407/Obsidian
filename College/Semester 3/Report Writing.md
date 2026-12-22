@@ -23,8 +23,9 @@
 	- **Repetitive Words or Phrases:**                                 Studies/Examples, Illustrate/Demonstrate
 	- **Adverbs:**                                                                          Very, Really, Quite, Basically, Generally
 - **Notes:**
-	- Long Words Alternatives: A majority of $\to$ most,    A number of $\to$ many 
-	- Eliminate Negatives: Not honest $\to$ Dishonest 
+	- **Long Words Alternatives:** A majority of $\to$ most,    A number of $\to$ many 
+	- **Eliminate Negatives:** Not honest $\to$ Dishonest 
+	- **Technical Writing:** Never use the word 'I'
 
 ---
 ## 📘Lec 2

@@ -97,3 +97,123 @@
 	- `SAVEPOINT A`  
 
 ---
+## 📘Lab 5
+
+- **View:**
+	- It saves the commands, not the values. If the database is updated, it automatically takes from the updated version
+	- `CREATE VIEW department_info AS`, then we write the query 
+	- `DROP VIEW IF EXISTS department_info;`
+	- `CREATE OR REPLACE VIEW department_info AS` this allows us to create a new view or replace an already existing one 
+- **Materialized View:**
+	- It actually runs the query at the start and stores the values
+	- `CREATE MATERIALIZED VIEW department_info AS`, then the query 
+	- `DROP MATERIALIZED VIEW IF EXISTS department_info;`
+	- `CREATE OR REPLACE MATERIALIZED VIEW department_info AS;` 
+	- **Note:**
+		- As data values are stored, if the data base is updated, then materialized view still has the old database, so we need to refresh it 
+		- `REFRESH MATERIALIZED VIEW department_info;` This refreshes the materialized view and keeps it upto date, but it may block other sessions, lets say for example we have person A which is refreshing the view, then we have person B which tries to access the materialized view, so it gets blocked till the refresh is finished 
+		- `REFRESH MATERIALIZED VIEW CONCURRENTLY department_info` this allows person A to refresh, and not block person B while he tries to access the database during refreshing, But it needs a unique index to access the changes, 
+		- `CREATE UNIQUE INDEX department_info_id ON depatrment_info (department_id);` 
+		- Both Refresh and Refresh Concurrently execute the queries again, but Refresh deletes all old values and reassign the new values, while Concurrently, sees the changed values only (using the unique index) and updates them 
+
+---
+## 📘Lab 6
+
+- **PL/pgSQL:**
+	- It's an extension to SQL that helps in data manipulation and query statements
+	- **Structure:**
+		- `DO`
+		 `$$`
+		 `DECLARE` (Optional)
+		 `BEGIN` (Mandatory)
+	     `EXCEPTION` (Optional)
+	     `END;` 
+	     `$$;` 
+- **Variable:**
+	- Variable_name Data_type  `:=` Initial_value  (`:=` this is the assignment operator)
+	- **Data types:**
+		- **Static:**
+			- `INT`
+			- `NUMERIC(x,y)` where x is the number of digits before the decimal and y is the number of digits after decimal point from left to right
+			- `VARCHAR(x)` stores string with size x
+			- `BOOLEAN`
+			- `DATE` stores (year:month:day)
+			- `TIMESTAMP` stores both date and time stamps 
+		- **Dynamic:**
+			- `%TYPE` if we have an already declared variable we could declare a new variable using it, e.g. `v_num INT`    `v_temp v_num%TYPE` 
+			- `%ROWTYPE` if we have an entity containing multipe datatypes, e.g. `dept_records departments%ROWTYPE` where departments is an entity containing attributes
+- **Flow Control:**
+	- If conditions must include at the end `END IF`
+	- For loop we say `FOR i IN x..y` where x is less than y, and `FOR i IN REVERSE y..x` where y is greater than x 
+- **Procedure:**
+	- **Declare:**
+		- `CREATE PROCEDURE change_salary(v_emp_id IN NUMERIC)`                 `IN` is a parameter mode, which is there by default 
+		- `LANGUAGE plpgsql` 
+		- `AS $$` 
+		- Continue the same as PL/pgSQL structure after the `$$`   
+	- **Calling:**
+		- `CALL change_salary(2)`                                 Must be same order
+		- `CALL change_salary(v_emp_idj=>2)`        No order
+	- **Remove:**
+		- `DROP PROCEDURE change_salary;`
+- **Function:**
+	- **Declare:**
+		- `CREATE FUNCTION get_sal(v_emp_id IN NUMERIC)`
+		- `RETURNS NUMERIC` 
+		- `LANGUAGE plpgsql`, continue same as procedure but at the end we must `RETURN V_emp_salary`, in the BEGIN scope
+
+---
+## 📘Lab 7
+
+- **Analyzing:**
+	- **Explain:**
+		- It only estimates the plan without actually executing the query
+		- `EXPLAIN query` 
+	- **Explain analyze:**
+		- Actually executes the query and shows the actual execution statistics in addition to the execution plan
+		- `EXPLAIN ANALYZE query` 
+- **Index:**
+	- **Overview:** 
+		- The problem is that queries can take too much time to execute which can't happen with sensitive DB like hospital DB
+	- **Solution:** 
+		- We could try and analyse data first so that we know the time it takes and try and improve it using other methods like (index scaning)
+	- **Scanning Types:**
+		- **Sequential:** Scans every row in the table sequentially from start to end
+		- **Index:** Traverses the B-Tree to find matching pointers, then fetches table rows
+	- **Creating:**
+		- `CREATE INDEX index_name ON table_name (column_name);` 
+		- `CREATE INDEX index_name ON table_name (department_id, hire_date);`    -->  Composite Index
+	- **Removing:**
+		- `DROP INDEX index_name;` 
+	- **Advantages of Indexes:**
+		- **Faster Searching:** Speed up queries using `WHERE`
+		- **Faster JOINs:** Improve matching between tables using foreign keys
+		- **Faster Sorting & Grouping:** Help with `ORDER BY` and some `GROUP BY` queries
+		- **Efficient Lookups:** Especially useful for columns with many distinct values
+		- **Multiple Columns:** Composite indexes can optimize queries that frequently use multiple columns together
+	- **Disadvantages of Indexes:** 
+		- **Slower Writes:** `INSERT`, `UPDATE`, and `DELETE` may need to update indexes
+		- **Extra Storage:** Indexes consume additional disk space
+		- **Maintenance Overhead:** Too many unnecessary indexes increase database maintenance and query-planning costs, resulted from deleting and inserting
+		- **Index Bloat:** Frequent updates and deletes can cause indexes to use space inefficiently `REINDEX INDEX CONCURRENTLY index_name;` 
+- **Pagination:**
+	- **Overview:**
+		- It's the technique of dividing query results into smaller sets (pages) instead of retrieving all records at once
+	- **Approaches:**
+		- **Offset:**
+			- `SELECT id, first_name FROM employees`
+			- `ORDER BY id`
+			- `LIMIT 10`
+			- `OFFSET 0;` this starts the counting from the first row, if offset is 10 then it skips the first 10 rows and starts from 11 
+		- **Keyset:**
+			- `SELECT id, first_name FROM employees`
+			- `WHERE id>20`
+			- `ORDER BY id`
+			- `LIMIT 10;` 
+		- **Note:**
+			- `ORDER BY`  is mandatory 
+
+---
+## 📘Lab 8
+
+- 
