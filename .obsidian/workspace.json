@@ -27,12 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "College/Semester 3/Database Management System/Labs.md",
+                "file": "College/Semester 3/Discrete Mathematics.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Labs"
+              "title": "Discrete Mathematics"
             }
           }
         ],
@@ -199,6 +202,7 @@
   },
   "active": "1a77f5225a4d7b1f",
   "lastOpenFiles": [
+    "College/Semester 3/Database Management System/Labs.md",
     "College/Semester 3/Database Management System/Lectures.md",
     "College/Semester 3/Report Writing.md",
     "College/Semester 3/Logic Design.md",
@@ -208,7 +212,6 @@
     "College/Semester 2/Calculus 2.md",
     "College/Semester 3/Object Oriented Programming.md",
     "College/Semester 3/Discrete Mathematics.md",
-    "College/Semester 3/Database Management System/Labs.md",
     "conflict-files-obsidian-git.md",
     "College/Semester 2/Structured Programming.md",
     "Coding/Notes.md",

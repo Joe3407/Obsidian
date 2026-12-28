@@ -340,3 +340,58 @@
 		- $ac≡bc(mod\ m)$ & $gcd(c,m)=1$                    then $a≡b(mod\ m)$ 
 
 ---
+## 📘Lec 9 & 10
+
+- **Relation ($R$):**
+	- Overview: A relation is if we have two sets A & B and there is a pair where an element from A has an image in an element in B 
+	- **E.g:**
+		- $A=\{0,1,2\}$    $B=\{a,b\}$        $A\times B=\{(0,a),(0,b),(1,a),(1,b),(2,a),(2,b)\}$  
+		- $R=\{(0,a),(0,b),(1,a),(2,b)\}$ 
+	- **Conclusion:**
+		- $R\subseteq A\times B$  
+		- $aRb\to (a,b)\in R$ 
+- **Properties of Relations:**
+	- **Reflexive:**
+		- Every element has a relations with itself
+		- Set $A$ is reflexive if $(a,a)\in R$   for every element $a\in A$ 
+	- **Symmetric:**
+		- When there is a relation $(a,b)$ and $(b,a)$ 
+		- $\forall a\forall  b((a,b)\in R \to (b,a)\in R)$ 
+	- **Antisymmetric:**
+		- When there is relation (a,b) there is NO (b,a) except if $a=b$ 
+		- $\forall a\forall b(((a,b)\in R ∧ (b,a)\in R) \to a=b)$ 
+	- **Transitive:**
+		- It means short cut, where is two nodes are connected by a path, they must be connect directly
+		- $\forall a\forall b\forall c[((a,b)\in R ∧ (b,c)\in R)\to (a,c)\in R]$ 
+- **Composite Relations:**
+	- $S\circ R$, this means that there is a relation that starts in $R$ and ends in $S$, meaning $(a,b)\in R$ and $(b,c)\in S$, then $S\circ R = (a,c)$ 
+	- $R^2=R\circ R$ 
+	- If $R^2\subseteq R$ then it $R$ is transitive, if we want to know the extra pairs needed for it to be transitive, we keep adding the extra pairs in $R^2$ till $R^2\subseteq R$ 
+- **Matrices:**
+	- **Reflexive:**
+		- When the diagonal of a square matrix is all ones, $m_{ii}=1$ 
+	- **Symmetric:** 
+		- $m_{ij}=m_{ji}$ 
+		- $M_r=(M_r)^T$ 
+		- $(M_r)^T$ means matrix transpose, which is switching all rows into columns 
+	- **Antisymmetric:**
+		- $m_{ij}\neq m_{ji}$ 
+		- $m_{ij}=0$  OR  $m_{ji}=0$ 
+	- **Union:**
+		- $M_{r_1 \cup r_2}=M_{r_1} ∨M_{r_2}$,     we just get the OR of each cell in each matrix
+	- **Intersection:**
+		- $M_{r_1\cap r_2}=M_{r_1} ∧M_{r_2}$      we just get the AND of each cell in each matrix
+	- **Note:**
+		- This rules works ONLY ON $A\times A$, or having the same set numbers 
+	- **Boolean Matrix:**
+		- $M_{\beta \circ \alpha}=M_\alpha \odot M_\beta$, this means that we multiply the matrix where the first matrix must have $a*b$ and the second matrix must have $b*c$, $b$ must be common
+		- We multiply by taking the first matrix row and doing AND to each cell with first column in second matrix and OR the whole ans as the first element in the ans 
+		- $(m1_{00}∧m2_{00})$ ∨  $(m1_{10}∧m2_{01})$ ∨  $(m1_{20}∧m2_{02})$ 
+	- **Transitive:**
+		- A transitive matrix is transitive only if $(M_r)^2 \subseteq M_r$ meaning that every one in $(M_r)^2$ is in $M_r$ 
+- **Closure:**
+	- Minimim number of pairs missing to optain property $P$ 
+- **Equivalence Relations:**
+	- It's a relation which is Reflexive, Symmetric and Transitive
+
+---
