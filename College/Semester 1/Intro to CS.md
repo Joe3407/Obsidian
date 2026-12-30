@@ -22,7 +22,7 @@
 - **PCI → AGP →  PCIe(PCI express)**, AGP is better than PCI as it transferred data faster but it was only for graphics card, then came PCIe which allowed all cards to go into it and also transferred data faster 
 - **PC(1 user) → Minicomputers or midrange computer(10-100 users, business) → Mainframe(100-1000 users) → Supercomputers(few users or a single organization)**
 
-- 📝Exam Notes:
+- cExam Notes:
      - An integrated circuit (or chip) includes million of transistors and carries electrical current
      - Computers for organizations are designed to be used by many people at the same time (Minicomputers(midrange servers), Mainframes, Supercomputers)
 

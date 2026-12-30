@@ -32,7 +32,7 @@
 		- $p ∧ (p ∨ q) ≡ p$
 		- $p ∨ (p ∧ q) ≡ p$
 	- **Distributive Laws:**
-		- $p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)$
+		- $p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)$ 
 		- $p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)$
 	- **Involution Law:** 
 		- $¬(¬p) ≡ p$
@@ -315,8 +315,8 @@
 		- $a\mid b$ & $b\mid c$                   then $a\mid c$ 
 	- **Rules:**
 		- $a=dq+r$ 
-		- $q=a\ div \ d$ 
-		- $r=mod\ d$ 
+		- $q=a\ div \ d$ (floor)
+		- $r=mod\ d$  (remender)
 		- **Note:**
 			- When calculating the $q$ and the number is negative, we take the floor which is the smaller value 
 	- **Congruence Modulo:**
@@ -338,6 +338,12 @@
 	- **Note:**
 		- $ab=gcd(a,b)*lcm(a,b)$ 
 		- $ac≡bc(mod\ m)$ & $gcd(c,m)=1$                    then $a≡b(mod\ m)$ 
+- **Euclidean Algorithm:**
+	- $gcd(a,b)=gcd(b,a\ mod\  b)$ 
+	- lets say that gcd is $x$, so this means that $a$ contains a number of $x's$ and $b$ also contains a number of $x's$, so if we do $a-b$ this will result in a number of $x's$, what if we want to get the minimum number of $x's$ possible, then we keep subtracting till we can't no more, WHICH IS THE MOD, so this means if we say $gcd(a,b)$ its the same as $gcd(a, a\ mod\ b)$, then we keep doing that to eliminate more divisors till one of them is zero
+- **Bézout's Theorem:**
+	- $gcd(a,b)=sa+tb$ 
+	- This is true cause if we do it mathimatically its correct, so to do it, we first get the gcd, then we substitue each small remender equation with the bigger remender equation till we are only left with a and b
 
 ---
 ## 📘Lec 9 & 10
@@ -395,3 +401,17 @@
 	- It's a relation which is Reflexive, Symmetric and Transitive
 
 ---
+## 📝Exam Notes
+
+- $-a\ mod\ b$      $\to$          $-a-b*q$       where q is the quotion of $\frac{-a}{b}$, and if it's decimal then we take the smaller value, e.g. $-5.03 \to -6$ 
+
+- $x\in P(A) \to x\subseteq A$ 
+- $x\subseteq A \to x\in P(A)$ 
+
+- Domain is calculated by the intersection of $fog$ and $g(x)$ 
+
+- Duality Rule: 
+	- $∧\to ∨$ 
+	- $∨\to ∧$ 
+	- $T\to F$ 
+	- $F\to T$ 
